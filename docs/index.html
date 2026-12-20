@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaterOps Desk | سجاد رجا</title>
+<style>
+@font-face{font-family:v;src:url(reg.woff2)}@font-face{font-family:v;src:url(bold.woff2);font-weight:bold}
+body{margin:auto;padding:0 5vw 6rem;max-width:1060px;background:#091b32;color:#eff8ff;font:17px/2 v,Tahoma}
+nav,footer{display:flex;justify-content:space-between;padding:24px 0;border-bottom:1px solid #ffffff27}
+a{color:#68eacf;text-decoration:none}h1{font:bold clamp(38px,7vw,80px) Arial;margin:14px 0}main{padding:42px 0}p{color:#bed1e4;max-width:740px}img{width:100%;border-radius:16px;display:block}button,.cta{border:0;border-radius:10px;padding:8px 18px;font:inherit;cursor:pointer;background:#65ebcf;color:#09203a;display:inline-block;margin:4px}button{background:#203d60;color:white}button:hover{background:#28548a}#demo{padding-top:30px;text-align:center}#demo img{margin:18px auto;max-height:70vh;object-fit:contain}small{color:#65ebcf}h2{line-height:1.55}
+</style>
+<nav><a href="/#projects">سجاد رجا · پروژه‌ها</a><a href="https://github.com/sajadrj/WaterOps-Desk">GitHub ↗</a></nav>
+<main><small>ASP.NET Core · Razor Pages · EF Core · SQLite</small>
+<h1>WaterOps Desk</h1><h2>از افت فشار پمپ تا ثبت نتیجهٔ تعمیر</h2>
+<p>اپراتور خرابی را ثبت می‌کند و آن را به تعمیرکار می‌سپارد. تعمیرکار زمان شروع بررسی و اقدام انجام‌شده را ثبت می‌کند. مدیر می‌تواند در سوابق هر تجهیز ببیند چه کسی مشکل را برطرف کرده و رفع آن چقدر طول کشیده است.</p>
+<a class="cta" href="#demo">مشاهدهٔ دموی تصویری ↓</a>　<a href="https://github.com/sajadrj/WaterOps-Desk">کد و راهنمای اجرا ↗</a></main>
+<a href="dashboard.png"><img alt="داشبورد عملیات و نمودارهای هفت روز اخیر" src="dashboard.png"></a>
+<h2>چطور گزارش‌ها قابل پیگیری می‌مانند؟</h2>
+<p>سرور اجازه نمی‌دهد گزارش مستقیماً از ثبت به رفع برسد. هر تغییر وضعیت همراه با نام کاربر و زمان در یک تراکنش ذخیره می‌شود. اگر دو نفر هم‌زمان یک گزارش را تغییر دهند، برنامه از ثبت تغییر قدیمی جلوگیری می‌کند.</p>
+<a href="mobile.png">نمای موبایل در حالت تاریک ↗</a>
+<section id="demo"><small>دموی تصویری با داده‌های ساختگی</small><h2 id="label" aria-live="polite"></h2>
+<button id="prev">قبلی</button><button id="play">پخش خودکار</button><button id="next">بعدی</button>
+<a id="full"><img id="shot" alt=""></a></section>
+<footer><a href="/#projects">بازگشت به پروژه‌ها</a><a href="https://github.com/sajadrj/WaterOps-Desk">GitHub ↗</a></footer>
+<script>
+const titles=['ثبت افت فشار پمپ شمارهٔ ۳','جست‌وجو با کد تجهیز','شروع بررسی توسط تعمیرکار','ثبت تمیز کردن صافی و بازگشت فشار','مرور تاریخچهٔ تعمیر'];
+let i=0,timer;
+const el=id=>document.getElementById(id);
+function show(n){i=(n+5)%5;el('label').textContent=(i+1).toLocaleString('fa')+' از ۵ · '+titles[i];el('shot').alt=titles[i];el('full').href=el('shot').src=(i+1)+'.png'}
+el('prev').onclick=()=>show(i-1);el('next').onclick=()=>show(i+1);
+el('play').onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>show(i+1),4000);el('play').textContent=timer?'توقف':'پخش خودکار'};show(0)
+</script></html>
