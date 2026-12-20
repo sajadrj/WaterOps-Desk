@@ -1,0 +1,13 @@
+@page
+@model WaterOps.CreateModel
+@{ ViewData["Title"]="ثبت خرابی"; }
+<div class="narrow"><h1>ثبت خرابی</h1><section><form method="post" enctype="multipart/form-data">
+<div asp-validation-summary="All"></div>
+<div class="row g-3">
+<label class="col-sm-8">تجهیز<select class="form-select" asp-for="EquipmentId" required><option value="">انتخاب تجهیز</option>
+@foreach(var e in Model.Items){<option value="@e.Id">@e.Name · @e.Code · @e.Location</option>}</select></label>
+<label class="col-sm-4">اولویت<select class="form-select" asp-for="Level">@foreach(var p in Enum.GetValues<Priority>()){<option value="@p">@p</option>}</select></label>
+<label>عنوان خرابی<input asp-for="Title" class="form-control" required maxlength="150"></label>
+<label>شرح مشکل<textarea asp-for="Description" class="form-control" rows="5" required maxlength="3000"></textarea></label>
+<label>تصویر خرابی (اختیاری، PNG یا JPEG تا ۳ مگابایت)<input asp-for="Image" type="file" accept="image/png,image/jpeg" class="form-control"></label><div><button class="btn action">ثبت گزارش</button> <a href="/" class="btn btn-light">انصراف</a></div></div></form></section></div>
+

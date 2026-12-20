@@ -1,0 +1,8 @@
+@model List<WaterOps.Incident>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>کد گزارش</th><th>عنوان خرابی</th><th>تجهیز</th><th>اولویت</th><th>وضعیت</th><th>مسئول</th><th>زمان ثبت</th></tr></thead>
+<tbody>@foreach(var i in Model){
+<tr><td><a href="/Details/@i.Id">@i.Code</a></td><td><a href="/Details/@i.Id">@i.Title</a></td><td>@i.Equipment.Name <small>@i.Equipment.Code</small></td><td class="level@((int)i.Priority)"><strong>@i.Priority</strong></td><td><span class="pill @i.Status">@i.Status.Fa()</span></td><td>@(i.Assignee??"—")</td><td dir="ltr">@i.CreatedAt.Stamp()</td></tr>
+}</tbody></table></div>
+@if(!Model.Any()){<div class="text-center py-5">گزارشی پیدا نشد. </div>}
+
+

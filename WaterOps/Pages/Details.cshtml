@@ -1,0 +1,30 @@
+@page "{id:int}"
+@model WaterOps.DetailsModel
+@{ var i=Model.Item; var e=i.Equipment; ViewData["Title"]=i.Code; }
+<a href="/Index">→ فهرست خرابی‌ها</a>
+<h1>@i.Title <small>@i.Code</small></h1>
+<div class="row g-4"><div class="col-lg-7"><section class="h-100">
+<h2>اطلاعات خرابی <span class="pill @i.Status">@i.Status.Fa()</span></h2>
+<dl><dt>تجهیز</dt><dd><a href="/Equipment?id=@e.Id">@e.Name</a> · <bdi>@e.Code</bdi> · @e.Location</dd>
+<dt>اولویت</dt><dd><strong class="level@((int)i.Priority)">@i.Priority</strong></dd>
+<dt>زمان ثبت</dt><dd><bdi dir="ltr">@i.CreatedAt.Stamp()</bdi></dd>
+@if(i.ResolvedAt is DateTime t){<dt>زمان رفع</dt><dd><bdi dir="ltr">@t.Stamp()</bdi></dd>}<dt>ثبت‌کننده</dt><dd>@(i.Creator??"—")</dd><dt>مسئول</dt><dd>@(i.Assignee??"بدون ارجاع")</dd></dl>@if(Model.HasPhoto){<a href="?handler=Photo" target="_blank"><img src="?handler=Photo" alt="عکس خرابی" class="img-thumbnail mb-2" width="160"></a>}
+<div class="note">@i.Description</div></section></div>
+<div class="col-lg-5"><section class="h-100">
+<div asp-validation-summary="All"></div>
+@if(i.Status!=Stage.Resolved && !User.IsInRole("تعمیرکار")){
+<form asp-page-handler="Assign" method="post" class="d-flex gap-2 mb-4 align-items-end"><label class="flex-fill">ارجاع به تعمیرکار<select name="worker" class="form-select">
+@foreach(var w in new[]{"tech1","tech2"}){<option selected="@(w==i.Assignee)">@w</option>}</select></label><button class="btn action">ارجاع</button></form>}
+@if(i.Status==Stage.Resolved){<h2>✓ خرابی رفع شد</h2><p class="note">@i.History.OrderByDescending(c=>c.Id).First().Note</p>}
+else if(Operations.CanWork(User,i)) {
+var start=i.Status==Stage.New;
+<h2>تغییر وضعیت</h2><form method="post">
+<input type="hidden" name="target" value="@(start?Stage.Reviewing:Stage.Resolved)">
+<label class="w-100">@(start?"توضیح بررسی (اختیاری)":"اقدام انجام‌شده (الزامی)")<textarea asp-for="Note" class="form-control" rows="3" maxlength="1500" required="@(!start)"></textarea></label>
+<button class="btn action mt-3">@(start?"شروع بررسی":"ثبت رفع خرابی")</button></form>
+}else{<p>تغییر وضعیت در اختیار مدیر یا تعمیرکار مسئول است.</p>}</section></div></div>
+<section class="mt-4"><h2>تاریخچهٔ تغییر وضعیت</h2>
+<div class="timeline"><article><strong>ثبت گزارش</strong> · @i.Creator <small dir="ltr">@i.CreatedAt.Stamp()</small></article>
+@foreach(var c in i.History.OrderBy(c=>c.Id)){
+<article><strong>@c.From.Fa() ← @c.To.Fa()</strong> · @c.Actor <small dir="ltr">@c.ChangedAt.Stamp()</small><div class="note">@(c.Note??"بدون توضیح")</div></article>}
+</div></section>

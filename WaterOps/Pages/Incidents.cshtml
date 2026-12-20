@@ -1,0 +1,18 @@
+@page "/Index"
+@model WaterOps.IndexModel
+@{ ViewData["Title"]="فهرست خرابی‌ها"; }
+<h1>فهرست خرابی‌ها <small>@Model.Total گزارش</small></h1>
+<section><form class="row g-3 align-items-end mb-4">
+<label class="col-md-4">جست‌وجو<input class="form-control" asp-for="Q" placeholder="عنوان خرابی یا کد تجهیز"></label>
+<label class="col-md-2">وضعیت<select asp-for="Status" class="form-select"><option value="">همه</option>@foreach(var s in Enum.GetValues<Stage>()){<option value="@s">@s.Fa()</option>}</select></label>
+<label class="col-md-2">اولویت<select asp-for="Level" class="form-select"><option value="">همه</option>@foreach(var p in Enum.GetValues<Priority>()){<option value="@p">@p</option>}</select></label>
+<div class="col-md-4 d-flex gap-2"><button class="btn action flex-fill">اعمال فیلتر</button><a href="/Index" class="btn btn-light">پاک کردن</a></div>
+<label class="col-md-4">مسئول<select class="form-select" asp-for="Worker"><option value="">همه</option><option value="tech1">tech1</option><option value="tech2">tech2</option></select></label>
+<label class="col-md-4">مرتب‌سازی<select class="form-select" asp-for="Sort"><option value="">جدیدترین</option><option value="old">قدیمی‌ترین</option><option value="priority">اولویت</option><option value="asset">کد تجهیز</option><option value="status">وضعیت</option></select></label>
+<div class="col-md-4"><button class="btn btn-outline-success w-100" name="handler" value="Excel"><i class="bi bi-file-earmark-excel"></i> خروجی Excel</button></div></form>
+<partial name="_Rows" model="Model.Rows"/>
+<div class="pager">
+@foreach(var n in new[]{Model.N-1,Model.N+1}){
+if(n>=1&&n<=Model.Pages){<a asp-page="/Incidents" asp-route-N="@n" asp-route-Q="@Model.Q" asp-route-Status="@Model.Status" asp-route-Level="@Model.Level" asp-route-Worker="@Model.Worker" asp-route-Sort="@Model.Sort">@(n<Model.N?"→ قبلی":"بعدی ←")</a>}}
+<small>صفحهٔ @Model.N از @Model.Pages</small></div></section>
+

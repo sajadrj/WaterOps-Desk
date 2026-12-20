@@ -1,0 +1,20 @@
+@page "/"
+@inject Operations Ops
+@{
+ViewData["Title"]="داشبورد";
+var rows=Ops.Search().ToList();
+var open=rows.Where(x=>x.Status!=Stage.Resolved).ToList();
+}
+<h1>نمای کلی عملیات</h1>
+<div class="metrics">
+@foreach(var (icon,title,value,style) in new[]{
+("clipboard2-pulse","خرابی‌های باز",open.Count.ToString(),"blue"),
+("lightning-charge","فوری و باز",open.Count(i=>i.Priority==Priority.فوری).ToString(),"orange"),
+("check2-circle","رفع‌شده",rows.Count(i=>i.Status==Stage.Resolved).ToString(),"green"),
+("stopwatch","میانگین زمان رفع",Operations.Mttr(rows),"violet")}){
+<section class="metric @style"><i class="bi bi-@icon"></i><div>@title<strong>@value</strong></div></section>}
+</div>
+<partial name="_Charts" model="rows"/>
+<section><h2>تازه‌ترین خرابی‌ها <a href="/Index">همهٔ گزارش‌ها ←</a></h2>
+<partial name="_Rows" model="rows.Take(5).ToList()"/></section>
+

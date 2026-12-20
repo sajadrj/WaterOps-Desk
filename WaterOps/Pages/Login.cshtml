@@ -1,0 +1,14 @@
+@page
+@model WaterOps.LoginModel
+@{ViewData["Title"]="ورود";}
+<div class="login"><section><div class="logo"><i class="bi bi-droplet-half"></i> WaterOps Desk</div>
+<h1>ورود به میز عملیات</h1>
+<form method="post"><div asp-validation-summary="All"></div>
+<label>نام کاربری<input class="form-control" name="account" dir="ltr" autocomplete="username" required></label>
+<label>رمز عبور<input class="form-control" name="password" dir="ltr" type="password" autocomplete="current-password" required></label>
+<button class="btn action w-100 my-3">ورود به سامانه</button></form>
+<small>برای آزمایش، یکی از حساب‌های محلی را انتخاب کنید.</small>
+@foreach(var a in LoginModel.Roles){
+<button class="demo" onclick="choose('@a.Key')"><b>@a.Value · @a.Key</b><bdi dir="ltr">Water-@a.Key!</bdi></button>
+}</section></div>
+<script>function choose(k){let f=document.forms[0];f.elements.account.value=k;f.elements.password.value='Water-'+k+'!'}</script>

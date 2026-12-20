@@ -1,0 +1,10 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>دموی WaterOps Desk</title>
+<style>body{background:#092638;color:white;text-align:center;font:17px Tahoma;margin:0}img{max-width:99%;max-height:80vh}button{background:#67e1cf;border:none;padding:9px 16px;border-radius:8px;font:inherit;cursor:pointer}p{margin:12px}</style>
+<p id="caption"></p><img id="frame" alt="تصویر اجرای محلی"><p><button onclick="show(n-1)">قبلی</button> <button id="toggle" onclick="play()">توقف</button> <button onclick="show(n+1)">بعدی</button></p>
+<script>
+const titles=['ثبت افت فشار پمپ با اولویت بالا','جست‌وجو با کد تجهیز','شروع بررسی','ثبت اقدام انجام‌شده','تأیید رفع و مرور تاریخچه'];
+let n=0,timer;
+function show(i){n=(i+5)%5;document.querySelector('img').src='docs/'+(n+1)+'.png';caption.textContent=(n+1)+' / 5  ·  '+titles[n]}
+function play(){if(timer){clearInterval(timer);timer=null;toggle.textContent='پخش'}else{timer=setInterval(()=>show(n+1),4000);toggle.textContent='توقف'}}
+show(0);play()
+</script></html>

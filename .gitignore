@@ -1,0 +1,13 @@
+bin/
+obj/
+*.db*
+.vs/
+node_modules/
+*.zip
+*.user
+*.log
+.env*
+*.pfx
+*.sqlite*
+appsettings.Local.json
+*.pubxml*

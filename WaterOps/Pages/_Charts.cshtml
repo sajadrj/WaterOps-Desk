@@ -1,0 +1,18 @@
+@model List<WaterOps.Incident>
+@{
+var fa=new System.Globalization.CultureInfo("fa-IR");
+var data=Enumerable.Range(-6,7).Select(d=>DateTime.Today.AddDays(d)).Select(day=>new{
+Label=day.ToString("MM/dd",fa),Registered=Model.Count(x=>DateTime.SpecifyKind(x.CreatedAt,DateTimeKind.Utc).ToLocalTime().Date==day),
+Done=Model.Count(x=>x.ResolvedAt is DateTime t && DateTime.SpecifyKind(t,DateTimeKind.Utc).ToLocalTime().Date==day)}).ToList();
+int max=Math.Max(1,data.Max(x=>Math.Max(x.Registered,x.Done)));
+int total=Math.Max(1,Model.Count),newPct=100*Model.Count(i=>i.Status==Stage.New)/total,reviewPct=newPct+100*Model.Count(i=>i.Status==Stage.Reviewing)/total;
+}
+<div class="charts"><section><h2>روند خرابی‌ها <small>۷ روز اخیر</small></h2>
+<div class="legend"><b></b> ثبت گزارش <b class="mint"></b> رفع خرابی</div>
+<div class="plot" dir="ltr">@foreach(var d in data){
+<div class="bars"><span style="height:@(100*d.Registered/max)%"><em>@d.Registered</em></span><span class="mint" style="height:@(100*d.Done/max)%"><em>@d.Done</em></span><small>@d.Label</small></div>
+}</div></section>
+<section><h2>وضعیت گزارش‌ها</h2>
+<div class="ring" style="--a:@(newPct)%;--b:@(reviewPct)%;@(Model.Count==0?"background:var(--line)":"")"><div><strong>@Model.Count</strong>کل گزارش‌ها</div></div>
+@foreach(var s in Enum.GetValues<Stage>()){<a class="key" href="/Index?Status=@s"><b class="@s"></b>@s.Fa()<strong>@Model.Count(i=>i.Status==s)</strong></a>}
+</section></div>

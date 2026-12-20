@@ -1,0 +1,15 @@
+@page
+@model WaterOps.AssetsModel
+@{ViewData["Title"]="تجهیزات";var current=Model.Selected;}
+<h1>مدیریت تجهیزات @if(current!=null){<a href="/Equipment" class="btn btn-light">همهٔ تجهیزات</a>}</h1>
+@if(User.IsInRole("مدیر")){
+<section class="mb-4"><h2>@(current==null?"افزودن تجهیز":"ویرایش تجهیز")</h2>
+<form method="post" class="row g-3 align-items-end"><div asp-validation-summary="All"></div>
+<input type="hidden" name="id" value="@(current?.Id??0)">
+<label class="col-md-2">کد<input class="form-control" name="code" value="@current?.Code" required maxlength="100"></label>
+<label class="col-md-3">نام<input class="form-control" name="name" value="@current?.Name" required maxlength="100"></label>
+<label class="col-md-2">نوع<select class="form-select" name="kind">@foreach(var k in new[]{"پمپ","شیر","کنتور"}){<option selected="@(k==current?.Type)">@k</option>}</select></label>
+<label class="col-md-3">محل<input class="form-control" name="location" value="@current?.Location" required maxlength="100"></label>
+<div class="col-md-2"><button class="btn action w-100">ذخیره</button></div></form></section>}
+@if(current!=null){<section><h2>سوابق تعمیرات · @current.Name <small>@current.Code</small></h2><partial name="_Rows" model="Model.History"/></section>}
+else{<div class="assets">@foreach(var e in Model.Items){<a href="/Equipment?id=@e.Id"><section><h2><i class="bi bi-cpu"></i> @e.Name <small>@e.Code</small></h2><p>@e.Type · @e.Location</p>سوابق و مشخصات ←</section></a>}</div>}

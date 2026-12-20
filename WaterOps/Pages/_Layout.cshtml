@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ViewData["Title"] | WaterOps Desk</title>
+<link rel="stylesheet" href="/bootstrap.rtl.min.css"><link rel="stylesheet" href="/bootstrap-icons.min.css"><link rel="stylesheet" href="/site.css" asp-append-version="true">
+<script>document.documentElement.dataset.bsTheme=localStorage.theme||'light'</script></head>
+<body>
+@if(ViewContext.RouteData.Values["page"]?.ToString()=="/Login"){@RenderBody()}
+else{
+<aside id="rail"><a class="logo" href="/"><i class="bi bi-droplet-half"></i> WaterOps Desk</a>
+<div class="cap">فضای کاری</div>
+@foreach(var (url,icon,name) in new[]{("/","grid-1x2","داشبورد"),("/Index","clipboard2-pulse","خرابی‌ها"),("/Equipment","cpu","تجهیزات"),("/Reports","bar-chart-line","گزارش عملکرد")}){
+<a href="@url" class="navitem @(Context.Request.Path.Value==url || (url=="/Index" && Context.Request.Path.StartsWithSegments("/Details"))?"selected":"")"><i class="bi bi-@icon"></i>@name</a>}
+<div class="cap">دسترسی سریع</div>
+<a class="navitem" href="/Index?Level=فوری"><i class="bi bi-lightning-charge"></i>خرابی‌های فوری</a>
+@if(User.IsInRole("تعمیرکار")){<a class="navitem" href="/Index?Worker=@User.Identity?.Name"><i class="bi bi-person-check"></i>کارهای من</a>}
+<div class="account"><i class="bi bi-person-circle"></i><div>@User.Identity?.Name<br><small>@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</small></div>
+<form method="post" asp-page="/Login" asp-page-handler="Logout"><button title="خروج" class="icon"><i class="bi bi-box-arrow-left"></i></button></form></div></aside>
+<div class="desk"><header><button class="icon menu" onclick="rail.classList.toggle('open')"><i class="bi bi-list"></i></button>
+<form action="/Index" class="search"><i class="bi bi-search"></i><input aria-label="جست‌وجو" name="Q" placeholder="جست‌وجوی گزارش یا کد تجهیز"></form>
+<span class="date"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd، d MMMM yyyy",new System.Globalization.CultureInfo("fa-IR"))</span>
+<button class="icon" title="تغییر پوسته" onclick="document.documentElement.dataset.bsTheme=localStorage.theme=document.documentElement.dataset.bsTheme=='dark'?'light':'dark'"><i class="bi bi-moon-stars"></i></button>
+@if(!User.IsInRole("تعمیرکار")){<a href="/Create" class="btn action"><i class="bi bi-plus-lg"></i> ثبت خرابی</a>}</header>
+<main>@RenderBody()<footer>WaterOps Desk ‌ / ‌ نسخهٔ نمایشی محلی</footer></main></div>
+}</body></html>

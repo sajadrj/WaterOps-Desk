@@ -1,0 +1,11 @@
+@page
+@inject Operations Ops
+@{ViewData["Title"]="گزارش عملکرد";var rows=Ops.Search().ToList();}
+<h1>گزارش عملکرد <a class="btn action" href="/Index?handler=Excel">دانلود Excel</a></h1>
+<partial name="_Charts" model="rows"/>
+<section><h2>عملکرد تعمیرکاران <small>بر اساس آخرین مسئول گزارش</small></h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>مسئول</th><th>باز</th><th>رفع‌شده</th><th>میانگین زمان رفع (MTTR)</th></tr></thead>
+<tbody>@foreach(var worker in new string?[]{"tech1","tech2",null}){
+var list=rows.Where(i=>i.Assignee==worker).ToList();
+<tr><td>@(worker??"بدون ارجاع")</td><td>@list.Count(i=>i.Status!=Stage.Resolved)</td><td>@list.Count(i=>i.Status==Stage.Resolved)</td><td>@Operations.Mttr(list)</td></tr>
+}</tbody></table></div><small>میانگین فاصلهٔ ثبت تا رفع، فقط برای گزارش‌های رفع‌شده محاسبه می‌شود.</small></section>
